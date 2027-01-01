@@ -1,21 +1,66 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Album Art Collage Maker</title>
+	<link href="album.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<header id="header">
+		<h1>Album Art Collage Maker</h1>
+		<p class="subtitle">Forked by <a href="https://x.com/vemeko" target="_blank" rel="noopener">@vemeko</a></p>
+		<p class="instructions">
+			<b>Instructions:</b> Click on a box to insert album art &middot;
+			Drag &amp; drop to move images &middot; Change the grid settings
+		</p>
+	</header>
 
-	<head>
-		<link href="album.css" rel="stylesheet"  type="text/css">
-		<script src = "bundle.js"></script>
-	</head>
-	
-	<body style="background-color: white"> 
-		<div id="info" style="background-color: white">
-		Album Art Size (pixels): <input id="artsize" type="number"><br>
-		Number of Columns <input id="numCols" type="number"><br>
-		Number of Rows <input id="numRows" type="number"><br>
-		<button type="button" onclick="generateGrid()">Go!</button><br>
-		</div>
-		
-		<div id="albums"><br></div>
-	</body>
-	
-	
+	<main>
+		<section id="controls" aria-label="Collage settings">
+			<div class="field">
+				<label for="backcolor">Background Color (Hex)</label>
+				<div class="color-input">
+					<input type="color" id="backpicker" value="#ffffff" aria-label="Pick a background color">
+					<input type="text" id="backcolor" value="#ffffff" maxlength="7" placeholder="#ffffff">
+				</div>
+			</div>
+			<div class="field">
+				<label for="artsize">Image Size (pixels)</label>
+				<input type="number" id="artsize" value="100" min="20" max="600">
+			</div>
+			<div class="field">
+				<label for="margin">Margin (pixels)</label>
+				<input type="number" id="margin" value="0" min="0" max="100">
+			</div>
+			<div class="field">
+				<label for="numRows"># of Rows</label>
+				<input type="number" id="numRows" value="3" min="1" max="30">
+			</div>
+			<div class="field">
+				<label for="numCols"># of Columns</label>
+				<input type="number" id="numCols" value="10" min="1" max="30">
+			</div>
+			<div class="actions">
+				<button type="button" id="shuffleBtn" class="btn btn-secondary">Shuffle Images</button>
+				<button type="button" id="downloadBtn" class="btn btn-primary">Download PNG</button>
+			</div>
+		</section>
+
+		<section id="albums" aria-label="Collage"></section>
+	</main>
+
+	<footer>
+		<p>
+			Based on
+			<a href="https://github.com/xsaardo/Album-Art-Collage-Creator" target="_blank" rel="noopener">Album Art Collage Creator</a>
+			by <a href="https://github.com/xsaardo" target="_blank" rel="noopener">xsaardo</a>
+			&middot; original app at
+			<a href="https://xsaardo.github.io/Album-Art-Collage-Creator/" target="_blank" rel="noopener">xsaardo.github.io/Album-Art-Collage-Creator</a>.
+		</p>
+		<p class="small">Album art provided by the iTunes Search API.</p>
+	</footer>
+
+	<script src="albumart.js"></script>
+</body>
 </html>
